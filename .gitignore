@@ -1,0 +1,8 @@
+.config/btop
+.config/lazygit/state.yml
+.config/gh
+.config/tmux/plugins
+
+.DS_Store
+
+.zsh_private
