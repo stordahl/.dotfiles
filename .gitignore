@@ -1,6 +1,7 @@
 .config/btop
 .config/lazygit/state.yml
 .config/gh
+.config/raycast
 .config/tmux/plugins
 
 .DS_Store

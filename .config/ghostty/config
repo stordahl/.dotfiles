@@ -1,7 +1,7 @@
 macos-titlebar-style = hidden 
 theme = light:rose-pine-dawn,dark:rose-pine
 window-padding-x = 20
-window-padding-y = 20,0
+window-padding-y = 20,16
 
 # Tmux prefix bindings (CMD+<key> -> CTRL+a followed by the key)
 # Window switching
