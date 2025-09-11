@@ -23,8 +23,14 @@ alias yeet="git push"
 alias yeet-hard="git push --force-with-lease"
 alias lg="lazygit"
 
+# Apps
 # Use bat instead of cat
 alias cat="bat"
+alias oc="opencode"
+
+# Utils
+# Source zshrc
+alias zsrc="source ~/.zshrc"
 # Search with fzf and open in nvim
 alias ff="fd --type f --hidden --exclude .git | fzf --preview 'bat --color=always {1}' | xargs nvim"
 
