@@ -33,4 +33,6 @@ alias oc="opencode"
 alias zsrc="source ~/.zshrc"
 # Search with fzf and open in nvim
 alias ff="fd --type f --hidden --exclude .git | fzf --preview 'bat --color=always {1}' | xargs nvim"
+# Print Markdown with cat & glow
+alias md="bash ~/.scripts/md.sh"
 

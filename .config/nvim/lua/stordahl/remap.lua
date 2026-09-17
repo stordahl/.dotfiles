@@ -27,4 +27,6 @@ vim.api.nvim_set_keymap("n", "<leader>gb", "<cmd>Gitsigns toggle_current_line_bl
 -- Search Keymaps
 vim.api.nvim_set_keymap("n", "<leader>kk", "<cmd>Telescope keymaps<cr>", utils.merge({ noremap = true , desc = "search keymaps" }))
 
+vim.api.nvim_set_keymap('n', '<bs>', ':edit #<cr>', { silent = true })
+
 return DefaultOptions

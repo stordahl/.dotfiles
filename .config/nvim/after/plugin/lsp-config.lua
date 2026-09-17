@@ -1,42 +1,40 @@
-local lsp = require'lspconfig'
+local lsp = require 'lspconfig'
 local runtime_path = vim.split(package.path, ";")
 table.insert(runtime_path, "lua/?.lua")
 table.insert(runtime_path, "lua/?/init.lua")
 
 -- Specify how the border looks like
 local border = {
-    { '┌', 'FloatBorder' },
-    { '─', 'FloatBorder' },
-    { '┐', 'FloatBorder' },
-    { '│', 'FloatBorder' },
-    { '┘', 'FloatBorder' },
-    { '─', 'FloatBorder' },
-    { '└', 'FloatBorder' },
-    { '│', 'FloatBorder' },
+  { '┌', 'FloatBorder' },
+  { '─', 'FloatBorder' },
+  { '┐', 'FloatBorder' },
+  { '│', 'FloatBorder' },
+  { '┘', 'FloatBorder' },
+  { '─', 'FloatBorder' },
+  { '└', 'FloatBorder' },
+  { '│', 'FloatBorder' },
 }
 
 local hover = vim.lsp.buf.hover
 ---@diagnostic disable-next-line: duplicate-set-field
 vim.lsp.buf.hover = function()
-    return hover({
-        max_width = 100,
-        max_height = 14,
-        border = border,
-    })
+  return hover({
+    max_width = 100,
+    max_height = 14,
+    border = border,
+  })
 end
 
 -- Add border to the diagnostic popup window
 vim.diagnostic.config({
-    virtual_text = {
-        prefix = '■ ', -- Could be '●', '▎', 'x', '■', , 
-    },
-    float = { border = border },
+  virtual_text = {
+    prefix = '■ ', -- Could be '●', '▎', 'x', '■', , 
+  },
+  float = { border = border },
 })
 
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
 capabilities.textDocument.completion.completionItem.snippetSupport = true
-
-
 
 local on_attach = function(client)
   vim.keymap.set("n", "<leader>vd", function() vim.diagnostic.open_float() end, { buffer = 0 })
@@ -47,9 +45,15 @@ local on_attach = function(client)
   vim.keymap.set("n", "<leader>ee", function() vim.diagnostic.open_float() end, { buffer = 0 });
 end
 
+vim.keymap.set("n", "<leader>ca", function()
+  vim.lsp.buf.code_action()
+end, { buffer = true, desc = "LSP Code Action" })
+
+vim.lsp.enable('gleam')
+
 -- SETUPS
 -- Sumneko Lua
-lsp.lua_ls.setup{
+lsp.lua_ls.setup {
   on_attach = on_attach,
   settings = {
     Lua = {
@@ -59,7 +63,7 @@ lsp.lua_ls.setup{
       },
       diagnostics = {
         -- Get the language server to recognize the `vim` global
-        globals = {'vim'},
+        globals = { 'vim' },
       },
       workspace = {
         -- Make the server aware of Neovim runtime files
@@ -74,10 +78,10 @@ lsp.lua_ls.setup{
 }
 
 -- Emmet
-lsp.emmet_ls.setup{}
+lsp.emmet_ls.setup {}
 
 -- HTML
-lsp.html.setup{
+lsp.html.setup {
   capabilities = capabilities,
 }
 
@@ -87,22 +91,22 @@ lsp.cssls.setup {
 }
 
 -- Biome
-lsp.biome.setup{}
+lsp.biome.setup {}
 
 -- Javascript
-lsp.eslint.setup{
+lsp.eslint.setup {
   on_attach = on_attach,
 }
 
 --TypeScript
-lsp.ts_ls.setup{
+lsp.ts_ls.setup {
   on_attach = on_attach,
   single_file_support = false,
   root_dir = require("lspconfig").util.root_pattern({ "package.json", "tsconfig.json" }),
 }
 
 -- Svelte
-lsp.svelte.setup{
+lsp.svelte.setup {
   on_attach = on_attach,
   cmd = { 'svelteserver', '--stdio' },
   filetypes = { 'svelte' },
@@ -114,8 +118,7 @@ lsp.svelte.setup{
 }
 
 --Astro
-lsp.astro.setup{}
+lsp.astro.setup {}
 
 -- Tailwind
-lsp.tailwindcss.setup{}
-
+lsp.tailwindcss.setup {}

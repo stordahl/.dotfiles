@@ -1,19 +1,19 @@
 macos-titlebar-style = hidden 
-theme = light:rose-pine-dawn,dark:rose-pine
+theme = dark:Vesper, light:Terminal Basic 
 window-padding-x = 20
 window-padding-y = 20,16
 
 # Tmux prefix bindings (CMD+<key> -> CTRL+a followed by the key)
 # Window switching
-keybind = cmd+1=text:\x011
-keybind = cmd+2=text:\x012
-keybind = cmd+3=text:\x013
-keybind = cmd+4=text:\x014
-keybind = cmd+5=text:\x015
-keybind = cmd+6=text:\x016
-keybind = cmd+7=text:\x017
-keybind = cmd+8=text:\x018
-keybind = cmd+9=text:\x019
+keybind = cmd+Digit1=text:\x011
+keybind = cmd+Digit2=text:\x012
+keybind = cmd+Digit3=text:\x013
+keybind = cmd+Digit4=text:\x014
+keybind = cmd+Digit5=text:\x015
+keybind = cmd+Digit6=text:\x016
+keybind = cmd+Digit7=text:\x017
+keybind = cmd+Digit8=text:\x018
+keybind = cmd+Digit9=text:\x019
 
 # New tmux window (CMD+t -> CTRL+a + c)
 keybind = cmd+t=text:\x01c
@@ -23,3 +23,7 @@ keybind = cmd+w=text:\x01x
 
 # Save in vim/nvim (CMD+s -> ESC + :w + ENTER)
 keybind = cmd+s=text:\x1b:w\r
+
+shell-integration-features = sudo,ssh-terminfo,ssh-env
+
+macos-icon = xray

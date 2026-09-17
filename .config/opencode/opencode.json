@@ -1,0 +1,43 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "cocore": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "co/core",
+      "options": {
+        "baseURL": "https://cocore.dev/api/v1"
+      },
+      "models": {
+        "stub": {
+          "name": "stub (test model)"
+        }
+      }
+    }
+  },
+  "mcp": {
+    "atlassian": {
+      "type": "remote",
+      "url": "https://mcp.atlassian.com/v1/mcp",
+      "enabled": true
+    },
+    "notion": {
+      "type": "remote",
+      "url": "https://mcp.notion.com/mcp",
+      "enabled": true
+    },
+    "granola": {
+      "type": "remote",
+      "url": "https://mcp.granola.ai/mcp",
+      "enabled": true
+    },
+    "chrome-devtools": {
+      "type": "local",
+      "command": ["npx", "-y", "chrome-devtools-mcp@latest"]
+    },
+    "automations": {
+      "type": "remote",
+      "url": "https://automations.stordahl.dev/mcp",
+      "enabled": true
+    }
+  }
+}

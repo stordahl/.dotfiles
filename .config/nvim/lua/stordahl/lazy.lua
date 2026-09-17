@@ -14,16 +14,76 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
   {
-	  "rose-pine/neovim",
-	  name = "rose-pine",
-	  config = function()
-		  vim.cmd("colorscheme rose-pine")
-	  end
+    'stevearc/conform.nvim',
+    opts = {},
+  },
+  {
+  'NickvanDyke/opencode.nvim',
+  dependencies = {
+    -- Recommended for better prompt input, and required to use `opencode.nvim`'s embedded terminal — otherwise optional
+    { 'folke/snacks.nvim', opts = { input = { enabled = true } } },
+  },
+  config = function()
+    vim.g.opencode_opts = {
+      -- Your configuration, if any — see `lua/opencode/config.lua`
+    }
+
+    -- Required for `opts.auto_reload`
+    vim.opt.autoread = true
+
+    -- Recommended keymaps
+    vim.keymap.set('n', '<leader>aa', function() require('opencode').toggle() end, { desc = 'Toggle opencode' })
+    vim.keymap.set('n', '<leader>oA', function() require('opencode').ask() end, { desc = 'Ask opencode' })
+    vim.keymap.set('v', '<leader>aa', function() require('opencode').ask('@selection: ') end, { desc = 'Ask opencode about selection' })
+    vim.keymap.set('n', '<leader>on', function() require('opencode').command('session_new') end, { desc = 'New opencode session' })
+    vim.keymap.set('n', '<leader>oy', function() require('opencode').command('messages_copy') end, { desc = 'Copy last opencode response' })
+    vim.keymap.set('n', '<S-C-u>',    function() require('opencode').command('messages_half_page_up') end, { desc = 'Messages half page up' })
+    vim.keymap.set('n', '<S-C-d>',    function() require('opencode').command('messages_half_page_down') end, { desc = 'Messages half page down' })
+    vim.keymap.set({ 'n', 'v' }, '<leader>os', function() require('opencode').select() end, { desc = 'Select opencode prompt' })
+  end,
+},
+{
+	"chrisgrieser/nvim-origami",
+	event = "VeryLazy",
+	opts = {}, -- needed even when using default config
+
+	-- recommended: disable vim's auto-folding
+	init = function()
+		vim.opt.foldlevel = 99
+		vim.opt.foldlevelstart = 99
+	end,
+},
+{ 'datsfilipe/vesper.nvim' },
+  {
+    "folke/todo-comments.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    opts = {
+      -- your configuration comes here
+      -- or leave it empty to use the default settings
+      -- refer to the configuration section below
+    }
   },
   {
     "nvim-telescope/telescope.nvim",
     tag = "0.1.5",
-    dependencies = { "nvim-lua/plenary.nvim" }
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      {
+        "nvim-telescope/telescope-live-grep-args.nvim" ,
+        -- This will not install any breaking changes.
+        -- For major updates, this must be adjusted manually.
+        version = "^1.0.0",
+      },
+    },
+    config = function()
+      local telescope = require("telescope")
+
+      -- first setup telescope
+      telescope.setup()
+
+      -- then load the extension
+      telescope.load_extension("live_grep_args")
+    end
   },
   {
     "nvim-treesitter/nvim-treesitter",
@@ -126,5 +186,6 @@ require("lazy").setup({
   "windwp/nvim-autopairs",
   "lewis6991/gitsigns.nvim",
   "ThePrimeagen/harpoon",
-  "folke/twilight.nvim"
+  "folke/twilight.nvim",
+  "jghauser/follow-md-links.nvim"
 })

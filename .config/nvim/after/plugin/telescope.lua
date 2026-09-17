@@ -6,9 +6,7 @@ vim.keymap.set("n", "<leader>ff", function ()
   builtin.find_files({ find_command = {'rg', '--files', '--hidden', '-g', '!.git' }})
 end, utils.merge(defaultOpts, { desc = "find files" }))
 
-vim.keymap.set("n", "<leader>fg", function ()
-  builtin.live_grep()
-end, defaultOpts)
+vim.api.nvim_set_keymap("n", "<leader>fg", "<cmd>lua require('telescope').extensions.live_grep_args.live_grep_args()<cr>", defaultOpts)
 
 vim.api.nvim_set_keymap("n", "<leader>fb", "<cmd>lua require('telescope.builtin').buffers()<cr>", defaultOpts)
 

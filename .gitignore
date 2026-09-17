@@ -3,6 +3,14 @@
 .config/gh
 .config/raycast
 .config/tmux/plugins
+.config/gcloud
+.config/crumbs
+.config/hunk
+.config/cagent
+.config/sequoia
+.config/testcontainers
+.config/uv
+.config/opencode/skills
 
 .DS_Store
 

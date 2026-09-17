@@ -20,7 +20,7 @@ vim.opt.incsearch = true
 vim.wo.number = true
 
 --Term GUI Colors
-vim.o.termguicolors = true
+vim.o.termguicolors = false
 
 -- Use System Clipboard
 vim.o.clipboard = "unnamedplus"
