@@ -25,7 +25,7 @@ alias lg="lazygit"
 
 # Apps
 # Use bat instead of cat
-alias cat="bat"
+alias cat="batcat"
 alias oc="opencode"
 
 # Utils

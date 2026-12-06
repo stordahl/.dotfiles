@@ -1,23 +1,16 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "provider": {
-    "cocore": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "co/core",
-      "options": {
-        "baseURL": "https://cocore.dev/api/v1"
-      },
+    "opencode-go": {
       "models": {
-        "stub": {
-          "name": "stub (test model)"
-        }
+        "gpt-6-luna": {}
       }
     }
   },
   "mcp": {
     "atlassian": {
       "type": "remote",
-      "url": "https://mcp.atlassian.com/v1/mcp",
+      "url": "https://mcp.atlassian.com/v2/mcp",
       "enabled": true
     },
     "notion": {
@@ -30,14 +23,16 @@
       "url": "https://mcp.granola.ai/mcp",
       "enabled": true
     },
-    "chrome-devtools": {
-      "type": "local",
-      "command": ["npx", "-y", "chrome-devtools-mcp@latest"]
+    "servers": {
+      "atlassian": {
+        "type": "remote",
+        "url": "https://mcp.atlassian.com/v2/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Basic {env:ATLASSIAN_MCP_BASIC}"
+        }
+      }
     },
-    "automations": {
-      "type": "remote",
-      "url": "https://automations.stordahl.dev/mcp",
-      "enabled": true
-    }
-  }
+  },
+  "permission": "allow"
 }
