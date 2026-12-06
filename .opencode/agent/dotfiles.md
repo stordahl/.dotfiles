@@ -26,6 +26,23 @@ You are a dotfiles maintenance specialist for this repository (`~/.dotfiles`), w
    - Keep `.gitignore` in sync with generated/state files (caches, plugin dirs, lockfiles that shouldn't be tracked).
    - Update `README.md` if a new tool or notable file is added.
 
+## Linux development VM bootstrap
+
+The new Linux VM setup is split across two repositories:
+
+- The private `kittycloud` repository owns Ansible/OpenTofu and system-level setup: OS packages, Docker/Compose, cloud/IaC CLIs, Tailscale, Rex host, and optional browser/agent packages.
+- This `.dotfiles` repository owns user configuration and runtimes. Do not move system package lists or service configuration into `setup-dev.sh`.
+
+For a freshly provisioned Linux dev VM, the order is:
+
+1. Run the `kittycloud` Ansible dev profile so prerequisites (`zsh`, `stow`, and `mise`) are present.
+2. Clone this repo to `~/.dotfiles` after the user has authenticated to private GitHub repositories with `gh auth login`.
+3. Run `~/.dotfiles/setup-dev.sh --profile full` to preflight and apply Stow links, then install the mise toolchain. `--profile dotfiles` links configuration only.
+
+`setup-dev.sh` uses the explicit `stow/home` package, which links selected `.config`, `.opencode`, and `.scripts` paths. Keep its simulation preflight; never use `stow --adopt` or stow the repository root, which could overwrite user files or link README/setup files into `$HOME`. Test Stow changes against a temporary home. The existing `setup.sh` is the legacy cross-platform package bootstrap; do not silently repurpose it while the Mac workflow still depends on it.
+
+The tracked mise defaults are Temurin Java 25, Node 26.14.0, pnpm 11.1.1, and OpenCode 2.2.5. Project `.java-version` and `.nvmrc` files take precedence. `image-studio` currently has `.nvmrc` 24.22.1 and a differing `pom.xml` Node property (24.15.0); do not change project files while editing dotfiles unless explicitly asked. Claude Code is installed by Ansible; its account sign-in is interactive. Never store provider credentials or auth state in this repo.
+
 ## Workflow
 
 - Explore the repo structure first (`.zshrc`, `alias.sh`, `prompt.sh`, `.config/*`, `.scripts/*`) to understand existing conventions before changing anything.
